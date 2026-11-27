@@ -50,20 +50,38 @@ const latestPosts = allPosts
   
   <section id="projects" class="py-20 border-t border-gray-100">
     <div class="max-w-4xl mx-auto px-6">
-      <div class="flex items-center justify-between mb-8">
-        <h2 class="text-2xl font-bold text-gray-900">Featured Projects</h2>
-        <a href="/projects" class="text-sm font-medium text-gray-600 hover:text-black">
-          View all →
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+        <div>
+          <h2 class="text-2xl font-bold text-gray-900">Featured Projects</h2>
+          <p class="text-sm text-gray-500 mt-1">
+            Privacy-first apps, AI tools, and developer utilities built for real-world scale.
+          </p>
+        </div>
+        <a href="/projects" class="inline-flex items-center gap-1.5 text-sm font-semibold text-gray-600 hover:text-black transition-colors flex-shrink-0">
+          <span>View all {allProjects.length} projects</span>
+          <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
+          </svg>
         </a>
       </div>
       
       <div class="grid md:grid-cols-2 gap-6">
-        {featuredProjects.map(project => (
-          <ProjectCard project={project} />
+        {featuredProjects.map((project, index) => (
+          <ProjectCard project={project} isHero={index === 0} />
         ))}
       </div>
     </div>
   </section>
+
+  <script is:inline>
+    document.querySelectorAll('.spotlight-card').forEach((card) => {
+      card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty('--x', `${e.clientX - rect.left}px`);
+        card.style.setProperty('--y', `${e.clientY - rect.top}px`);
+      });
+    });
+  </script>
   
   <section id="blog" class="py-20 border-t border-gray-100">
     <div class="max-w-4xl mx-auto px-6">

@@ -1,27 +1,127 @@
 ---
-const skills = [
-  { category: "Programming Languages", items: ["Java", "Python", "C++", "C", "JavaScript", "PHP", "SQL", "PL/SQL", "Scala"] },
-  { category: "Frontend Development", items: ["React", "Redux", "Astro", "Tailwind CSS", "Bootstrap", "HTML", "CSS", "SASS", "Thymeleaf"] },
-  { category: "Backend & Frameworks", items: ["Node.js", "Express", "Spring Boot", "Spring Framework", "Hibernate", "Jakarta EE", "JDBC", "REST APIs", "XML", "JSON"] },
-  { category: "DevOps & Tools", items: ["DevOps", "GitHub", "GitLab", "CI/CD", "Cloudflare Workers", "Postman"] },
-  { category: "Core Concepts", items: ["Data Structures", "Algorithms", "Object-Oriented Programming (OOP)", "Machine Learning", "Web Applications"] },
+import { getSkillLogo } from '../lib/skill-icons';
+
+interface SkillGroup {
+  category: string;
+  subtitle: string;
+  accentLine: string;
+  iconBg: string;
+  iconColor: string;
+  iconSvg: string;
+  items: string[];
+}
+
+const skills: SkillGroup[] = [
+  {
+    category: "Programming Languages",
+    subtitle: "Systems, backend, web & scripting",
+    accentLine: "from-blue-500 to-sky-500",
+    iconBg: "bg-blue-50 border-blue-200/80",
+    iconColor: "text-blue-600",
+    iconSvg: '<polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>',
+    items: ["Java", "Python", "TypeScript", "JavaScript", "C++", "C", "SQL", "PL/SQL", "PHP", "Scala"],
+  },
+  {
+    category: "Frontend & UI",
+    subtitle: "Modern web apps, PWAs & styling",
+    accentLine: "from-indigo-500 to-purple-500",
+    iconBg: "bg-indigo-50 border-indigo-200/80",
+    iconColor: "text-indigo-600",
+    iconSvg: '<rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/>',
+    items: ["React", "Astro", "Vite", "Tailwind CSS", "Redux", "HTML5 Canvas", "PWA", "Bootstrap", "SASS", "Thymeleaf"],
+  },
+  {
+    category: "Backend & Databases",
+    subtitle: "APIs, enterprise Java & data storage",
+    accentLine: "from-emerald-500 to-teal-500",
+    iconBg: "bg-emerald-50 border-emerald-200/80",
+    iconColor: "text-emerald-600",
+    iconSvg: '<rect width="20" height="8" x="2" y="2" rx="2" ry="2"/><rect width="20" height="8" x="2" y="14" rx="2" ry="2"/><line x1="6" x2="6.01" y1="6" y2="6"/><line x1="6" x2="6.01" y1="18" y2="18"/>',
+    items: ["Node.js", "Express", "Spring Boot", "Spring Framework", "Hibernate", "Jakarta EE", "REST APIs", "SQLite", "Cloudflare D1", "JDBC"],
+  },
+  {
+    category: "Cloud, Edge & DevOps",
+    subtitle: "Deployment, automation & tooling",
+    accentLine: "from-orange-500 to-amber-500",
+    iconBg: "bg-orange-50 border-orange-200/80",
+    iconColor: "text-orange-600",
+    iconSvg: '<path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/>',
+    items: ["Cloudflare Workers", "Cloudflare Pages", "CI/CD", "GitHub", "GitLab", "Linux", "Postman", "XML / JSON"],
+  },
+  {
+    category: "Mobile & AI Engineering",
+    subtitle: "On-device apps, ML & automation",
+    accentLine: "from-violet-500 to-fuchsia-500",
+    iconBg: "bg-violet-50 border-violet-200/80",
+    iconColor: "text-violet-600",
+    iconSvg: '<rect width="16" height="16" x="4" y="4" rx="2"/><rect width="6" height="6" x="9" y="9" rx="1"/><path d="M15 2v2"/><path d="M15 20v2"/><path d="M2 15h2"/><path d="M2 9h2"/><path d="M20 15h2"/><path d="M20 9h2"/><path d="M9 2v2"/><path d="M9 20v2"/>',
+    items: ["Android", "In-Memory SQLite", "Biometrics", "Machine Learning", "AI Automation", "Telegram Bots"],
+  },
+  {
+    category: "Core CS & Architecture",
+    subtitle: "Foundations & engineering principles",
+    accentLine: "from-slate-600 to-gray-800",
+    iconBg: "bg-slate-100 border-slate-200/80",
+    iconColor: "text-slate-700",
+    iconSvg: '<path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/>',
+    items: ["Data Structures", "Algorithms", "Object-Oriented Programming (OOP)", "Offline-First Architecture", "Privacy-First Design"],
+  },
 ];
 ---
 
 <section id="skills" class="py-20 border-t border-gray-100">
   <div class="max-w-4xl mx-auto px-6">
-    <h2 class="text-2xl font-bold text-gray-900 mb-8">Technical Skills</h2>
+    <div class="mb-10">
+      <h2 class="text-2xl font-bold text-gray-900">Technical Skills</h2>
+      <p class="text-sm text-gray-500 mt-1">
+        Languages, frameworks, edge infrastructure, and engineering foundations.
+      </p>
+    </div>
     
-    <div class="grid md:grid-cols-2 gap-8">
+    <div class="grid md:grid-cols-2 gap-5">
       {skills.map(skillGroup => (
-        <div>
-          <h3 class="text-lg font-bold text-gray-900 mb-4">{skillGroup.category}</h3>
+        <div class="group relative overflow-hidden rounded-3xl border border-gray-200/90 bg-white p-5 sm:p-6 shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-gray-300 hover:shadow-lg hover:shadow-gray-200/50">
+          <!-- Subtle top accent bar -->
+          <div class:list={['absolute inset-x-0 top-0 h-1 bg-gradient-to-r opacity-75 group-hover:opacity-100 transition-opacity', skillGroup.accentLine]}></div>
+
+          <div class="flex items-center justify-between gap-3 mb-5">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class:list={['w-10 h-10 rounded-xl border flex items-center justify-center flex-shrink-0 transition-transform duration-300 group-hover:scale-105', skillGroup.iconBg, skillGroup.iconColor]}>
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" set:html={skillGroup.iconSvg} />
+              </div>
+              <div class="min-w-0">
+                <h3 class="text-base font-bold text-gray-900 leading-snug truncate">
+                  {skillGroup.category}
+                </h3>
+                <p class="text-xs text-gray-500 truncate">
+                  {skillGroup.subtitle}
+                </p>
+              </div>
+            </div>
+            <span class="inline-flex items-center justify-center rounded-full bg-gray-100 px-2.5 py-0.5 text-[11px] font-semibold text-gray-600 flex-shrink-0">
+              {skillGroup.items.length}
+            </span>
+          </div>
+
           <ul class="flex flex-wrap gap-2">
-            {skillGroup.items.map(item => (
-              <li class="inline-flex items-center rounded-md bg-gray-50 px-3 py-1 text-sm font-medium text-gray-700 border border-gray-200">
-                {item}
-              </li>
-            ))}
+            {skillGroup.items.map(item => {
+              const logo = getSkillLogo(item);
+              return (
+                <li class="inline-flex items-center gap-2 rounded-xl bg-gray-50/80 border border-gray-200/80 px-2.5 py-1.5 text-xs font-semibold text-gray-800 shadow-[0_1px_2px_rgba(0,0,0,0.02)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-white hover:border-gray-300 hover:shadow-sm">
+                  <span
+                    class:list={['w-5 h-5 rounded-md flex items-center justify-center flex-shrink-0', logo.bg]}
+                    style={`color: ${logo.color}`}
+                  >
+                    {logo.isStroke ? (
+                      <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox={logo.viewBox || "0 0 24 24"} fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" set:html={logo.svg} />
+                    ) : (
+                      <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox={logo.viewBox || "0 0 24 24"} fill="currentColor" set:html={logo.svg} />
+                    )}
+                  </span>
+                  <span>{item}</span>
+                </li>
+              );
+            })}
           </ul>
         </div>
       ))}
