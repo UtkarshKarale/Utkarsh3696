@@ -67,6 +67,7 @@ const pageDefinitions = [
 
   // Standalone App Experiences & Utilities
   { loc: `${site}/daymark/`, file: 'src/pages/daymark/index.astro', priority: '0.8', changefreq: 'monthly' },
+  { loc: `${site}/desk/`, file: 'src/pages/desk/index.astro', priority: '0.8', changefreq: 'monthly' },
   { loc: `${site}/webstickly/wall/`, file: 'src/pages/webstickly/wall.astro', priority: '0.8', changefreq: 'weekly' },
   { loc: `${site}/autotune/`, file: 'src/pages/autotune/index.astro', priority: '0.75', changefreq: 'monthly' },
   { loc: `${site}/spidy/`, file: 'src/pages/spidy.astro', priority: '0.75', changefreq: 'monthly' },

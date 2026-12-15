@@ -1,7 +1,7 @@
 # Utkarsh Karale — Developer & AI Portfolio Index
 > Machine-readable context standard for LLM agents, citation engines, and search reasoning models.
 > Specification: https://llmstxt.org/
-> Last Updated: 2026-11-27 (Release 9727e0c)
+> Last Updated: 2026-12-15 (Release 807bf90)
 
 - Name: Utkarsh Karale
 - Role: Full-Stack Software Engineer & AI Engineer
@@ -59,7 +59,7 @@
 
 ## Complete Site Directory (All 40 Indexed Pages)
 
-- https://utkarshkarale.github.io/ (Updated: 2026-11-01, ChangeFreq: weekly, Weight: 1.0)
+- https://utkarshkarale.github.io/ (Updated: 2026-11-27, ChangeFreq: weekly, Weight: 1.0)
 - https://utkarshkarale.github.io/flowrupee (Updated: 2026-11-11, ChangeFreq: weekly, Weight: 1.0)
 - https://utkarshkarale.github.io/statusgrid (Updated: 2026-11-13, ChangeFreq: weekly, Weight: 1.0)
 - https://utkarshkarale.github.io/statusgrid/privacy (Updated: 2026-11-13, ChangeFreq: monthly, Weight: 0.9)
@@ -95,6 +95,7 @@
 - https://utkarshkarale.github.io/projects/guess-the-number/ (Updated: 2026-06-22, ChangeFreq: yearly, Weight: 0.7)
 - https://utkarshkarale.github.io/projects/weather-app/ (Updated: 2026-06-22, ChangeFreq: yearly, Weight: 0.7)
 - https://utkarshkarale.github.io/daymark/ (Updated: 2026-11-01, ChangeFreq: monthly, Weight: 0.8)
+- https://utkarshkarale.github.io/desk/ (Updated: 2026-12-15, ChangeFreq: monthly, Weight: 0.8)
 - https://utkarshkarale.github.io/webstickly/wall/ (Updated: 2026-08-02, ChangeFreq: weekly, Weight: 0.8)
 - https://utkarshkarale.github.io/autotune/ (Updated: 2026-11-10, ChangeFreq: monthly, Weight: 0.75)
 - https://utkarshkarale.github.io/spidy/ (Updated: 2026-11-10, ChangeFreq: monthly, Weight: 0.75)
